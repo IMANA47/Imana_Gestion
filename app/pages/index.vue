@@ -1,8 +1,12 @@
 <template>
-  <v-card
-    class="mx-auto"
-    max-width="368"
-  >
+  <v-sheet class="mx-auto" width="100%">
+  <h1>Accueil</h1>
+
+  <v-container>
+    <v-row>
+
+    <v-col>
+        <v-card color="indigo" variant="flat">
     <v-card-item title="Utilisateur">
       <template v-slot:subtitle>
         <v-icon
@@ -11,23 +15,19 @@
           icon="mdi-alert"
           size="18"
         ></v-icon>
-
-        Extreme Weather Alert
+        En hausse de 5%
       </template>
     </v-card-item>
 
     <v-card-text class="py-0">
       <v-row class="align-center" density="compact">
-        <v-col
-          class="text-display-large font-weight-light"
-          cols="6"
-        >
-          64&deg;F
+        <v-col class="text-display-large font-weight-light" cols="6">
+          42
         </v-col>
 
         <v-col class="text-right" cols="6">
           <v-icon
-            color="error"
+            color="white"
             icon="mdi-account"
             size="88"
           ></v-icon>
@@ -38,27 +38,119 @@
     <div class="d-flex py-3 justify-space-between">
       <v-list-item
         density="compact"
-        prepend-icon="mdi-weather-windy"
+        prepend-icon="mdi-gender-male"
       >
-        <v-list-item-subtitle>123 km/h</v-list-item-subtitle>
+        <v-list-item-subtitle>22</v-list-item-subtitle>
       </v-list-item>
 
       <v-list-item
         density="compact"
-        prepend-icon="mdi-weather-pouring"
+        prepend-icon="mdi-gender-female"
       >
-        <v-list-item-subtitle>48%</v-list-item-subtitle>
+        <v-list-item-subtitle>21</v-list-item-subtitle>
       </v-list-item>
     </div>
 
     <v-divider></v-divider>
 
     <v-card-actions>
-      <v-btn>
-        todo
-    </v-btn>
+      <v-btn @click="navigateTo('/users')"> Detail </v-btn>
     </v-card-actions>
-  </v-card>
+        </v-card>
+    </v-col>
+
+    <v-col>
+      <v-card color="indigo" variant="flat">
+    <v-card-item title="Projets">
+      <template v-slot:subtitle>
+        <v-icon
+          class="me-1 pb-1"
+          color="error"
+          icon="mdi-trending-down"
+          size="18"
+        ></v-icon>
+        En baisse de 1%
+      </template>
+    </v-card-item>
+
+    <v-card-text class="py-0">
+      <v-row class="align-center" density="compact">
+        <v-col class="text-display-large font-weight-light" cols="6">
+          84
+        </v-col>
+
+        <v-col class="text-right" cols="6">
+          <v-icon
+            color="white"
+            icon="mdi-briefcase"
+            size="88"
+          ></v-icon>
+        </v-col>
+      </v-row>
+    </v-card-text>
+
+    <div class="d-flex py-3 justify-space-between">
+      <v-list-item
+        density="compact"
+        prepend-icon="mdi-folder-open"
+      >
+        <v-list-item-subtitle>34 projets ouverts</v-list-item-subtitle>
+      </v-list-item>
+
+      <v-list-item
+        density="compact"
+        prepend-icon="mdi-lock"
+      >
+        <v-list-item-subtitle>50 projets clos</v-list-item-subtitle>
+      </v-list-item>
+    </div>
+
+    <v-divider></v-divider>
+
+    <v-card-actions>
+      <v-btn @click="navigateTo('/projects')"> Detail </v-btn>
+    </v-card-actions>
+      </v-card>
+    </v-col>
+
+    </v-row>
+
+  </v-container>
+
+  <v-container>
+          <v-card color="indigo" variant="flat">
+    <v-card-title title="text-overline">
+      Progression du CA
+      <div class="text-h3 font-weight-bold">90%</div>
+      <div class="text-h6 font-weight-regular">10 000$ restant</div>
+    </v-card-title>
+    <br/>
+
+    <v-card-text class="py-0">
+      <v-progress-linear height="20" model-value="90" rounded="lg">
+
+        <v-badge class="position-absolute" color="white" dot inline>
+        </v-badge>
+      </v-progress-linear>
+      <div class="d-flex justify-space-between py-3">
+        <span class="font-weight-medium">
+          90 000$ realises
+        </span>
+        <span> Objectif 100 000$</span>
+      </div>
+    </v-card-text>
+    <v-divider></v-divider>
+
+      <v-list-item
+        append-icon="mdi-chevron-right"
+        lines="two"
+        subtitle="Rapport detaille"
+      @click="navigateTo('/raports')">
+      </v-list-item>
+      </v-card>
+  </v-container>
+  </v-sheet>
 </template>
 <script setup lang="ts">
+const {dat} = await useFetch('http://localhost:3002/users')
 </script>
