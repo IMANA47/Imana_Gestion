@@ -1,0 +1,20 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 500 500"
+  fill="none"
+>
+  <!-- Border -->
+  <rect width="500" height="500" fill="#C3C3C3"/>
+
+  <!-- Background -->
+  <path d="M5 3H250V496H5V3Z" fill="#FFFFFF"/>
+  <path d="M250 3H495V496H250V3Z" fill="#000000"/>
+
+  <!-- Yellow circle -->
+  <circle
+    cx="250"
+    cy="250"
+    r="124"
+    fill="#FBFB29"
+  />
+</svg>
