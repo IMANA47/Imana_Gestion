@@ -16,16 +16,33 @@
             </v-list>
         </v-navigation-drawer>
 
-        <v-app-bar border="b" class="bg-indigo-darken-1" flat>
+        <v-app-bar border="b" class="ps-4 bg-indigo-darken-1" flat>
             <v-app-bar-nav-icon v-if="$vuetify.display.smAndDown" @click="drawer = !drawer" />
+            
             <v-app-bar-title>Imana Gestion</v-app-bar-title>
             
             <template #append>
                 <v-btn class="text-none me-2" height="48" slim>
-                    <v-avatar size="32" class="surface-light" images="https://cdn.vuetifyjs.com/images/john.jpg" />
+                    <v-avatar size="32" class="surface-light" images="https://cdn.vuetifyjs.com/images/john.jpg"/>
+                    
+                    <v-menu activator="parent">
+                        <v-list density="compact" class="bg-indigo-darken-1" nav>
+                            <v-list-item append-icon="mdi-cog-outline" link title="Setting"/>
+                            <v-list-item append-icon="mdi-logout" link title="Logout"/>
+                        </v-list>
+
+                    </v-menu>
+                
                 </v-btn>
             </template>
         </v-app-bar>
+
+            <v-main>
+                <div class="pa-4" v-if="showContent">
+                  <slot/>
+                </div>
+            </v-main>
+
     </v-layout>
 </v-app>
 </template>
@@ -35,12 +52,16 @@ import { ref, onMounted } from 'vue'
 
 const drawer = ref(true)
 
+const showContent = ref(true)
+
 const items = ref([
   { title: 'Dashboard', prependIcon: 'mdi-view-dashboard', url: '/' },
   { title: 'Users', prependIcon: 'mdi-account-group', url: '/users' },
   { title: 'Settings', prependIcon: 'mdi-cog', url: '/settings' },
   {title: 'Team', prependIcon: 'mdi-account-multiple', url: '/team'},
-  {title: 'Reports', prependIcon: 'mdi-file-chart', url: '/reports'}
+  {title: 'Projects', prependIcon: 'mdi-briefcase-outline', url: '/projects'},
+  {title: 'Reports', prependIcon: 'mdi-file-chart', url: '/reports'},
+  {title: 'Contacts', prependIcon: 'mdi-cog', url:'/contacts'}
 ])
 
 const navigateToPage = async (page: any) => {
