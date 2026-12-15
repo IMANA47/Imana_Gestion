@@ -4,7 +4,7 @@
     <v-spacer/>
         <v-alert
             v-show="error"
-            text="Invalid credentials"
+            :text="errorMessage"
             title="Error de connexion"
             type="error"
         />
@@ -26,20 +26,42 @@
     pass: ''
   })
   const error = ref(false)
+  const errorMessage = ref('')
   const login = async () => {
+    error.value = false
+    errorMessage.value = ''
 
-    const { data: responsData } = await useFetch(
-      `http://localhost:3002/checkUser?email=${userData.value.email}&pass=${userData.value.pass}`,
-      { method: 'get' },
-    )
-      if (responsData.value.length == 0) {
-        error.value = true
-      } 
-      
-      else {
-        localStorage.setItem("isAdmin", "true")
-        navigateTo('/')
-      }
+    let responseData
+    try {
+      responseData = await $fetch('http://localhost:3002/checkUser', {
+        method: 'GET',
+        query: {
+          email: userData.value.email,
+          pass: userData.value.pass,
+        },
+      })
+    } catch (requestError) {
+      console.error('Impossible de contacter le service de connexion.', requestError)
+      errorMessage.value = 'Le service de connexion est indisponible.'
+      error.value = true
+      return
+    }
+
+    if (!Array.isArray(responseData)) {
+      console.error('Le service de connexion a renvoyé une réponse invalide.')
+      errorMessage.value = 'Réponse invalide du service de connexion.'
+      error.value = true
+      return
+    }
+
+    if (responseData.length === 0) {
+      errorMessage.value = 'Identifiants invalides.'
+      error.value = true
+      return
+    }
+
+    localStorage.setItem('isAdmin', 'true')
+    await navigateTo('/')
   }
 
 </script>
