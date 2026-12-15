@@ -51,15 +51,22 @@
 import { ref, onMounted } from 'vue'
 import userIcon from '~/assets/icons/mylogo.svg'
 
+onMounted(() => {
+  const isAdminStorage = localStorage.getItem("isAdmin")
+  if (isAdminStorage != "true")
+    navigateTo('/login')
+  else
+    showContent.value = true
+})
 
 const drawer = ref(true)
 
 const showContent = ref(true)
 
 const items = ref([
-  { title: 'Dashboard', prependIcon: 'mdi-view-dashboard', url: '/' },
-  { title: 'Users', prependIcon: 'mdi-account-group', url: '/users' },
-  { title: 'Settings', prependIcon: 'mdi-cog', url: '/settings' },
+  {title: 'Dashboard', prependIcon: 'mdi-view-dashboard', url: '/' },
+  {title: 'Users', prependIcon: 'mdi-account-group', url: '/users' },
+  {title: 'Settings', prependIcon: 'mdi-cog', url: '/settings' },
   {title: 'Team', prependIcon: 'mdi-account-multiple', url: '/team'},
   {title: 'Projects', prependIcon: 'mdi-briefcase-outline', url: '/projects'},
   {title: 'Reports', prependIcon: 'mdi-file-chart', url: '/reports'},
