@@ -1,10 +1,13 @@
 <template>
   <v-app>
     <v-layout>
-        <v-navigation-drawer 
+        <v-navigation-drawer
+            v-if="isDesktop || drawer"
+            :model-value="true"
             class="bg-indigo"
             theme="dark"
-            permanent>
+            :mobile="false"
+            :permanent="isDesktop">
             <v-list density="compact" item-props nav>
                 <v-list-subheader>Administration</v-list-subheader>
                 <v-list-item v-for="item in items" 
@@ -17,7 +20,7 @@
         </v-navigation-drawer>
 
         <v-app-bar border="b" class="ps-4 bg-indigo-darken-1" flat>
-            <v-app-bar-nav-icon v-if="$vuetify.display.smAndDown" @click="drawer = !drawer" />
+            <v-app-bar-nav-icon v-if="!isDesktop" @click="toggleDrawer" />
             
             <v-app-bar-title>Imana Gestion</v-app-bar-title>
             
@@ -38,7 +41,7 @@
         </v-app-bar>
 
             <v-main>
-                <div class="pa-4" v-if="showContent">
+                <div class="pa-2" v-if="showContent">
                   <slot/>
                 </div>
             </v-main>
@@ -48,10 +51,25 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, onBeforeUnmount } from 'vue'
 import userIcon from '~/assets/icons/mylogo.svg'
 
+const isDesktop = ref(false)
+const drawer = ref(false)
+const desktopMediaQuery = '(min-width: 840px)'
+let desktopMedia: MediaQueryList | undefined
+
+const updateDesktopMode = () => {
+  if (!desktopMedia) return
+  isDesktop.value = desktopMedia.matches
+  drawer.value = false
+}
+
 onMounted(() => {
+  desktopMedia = window.matchMedia(desktopMediaQuery)
+  updateDesktopMode()
+  desktopMedia.addEventListener('change', updateDesktopMode)
+
   const isAdminStorage = localStorage.getItem("isAdmin")
   if (isAdminStorage != "true")
     navigateTo('/login')
@@ -59,7 +77,13 @@ onMounted(() => {
     showContent.value = true
 })
 
-const drawer = ref(true)
+onBeforeUnmount(() => {
+  desktopMedia?.removeEventListener('change', updateDesktopMode)
+})
+
+const toggleDrawer = () => {
+  drawer.value = !drawer.value
+}
 
 const showContent = ref(true)
 
@@ -74,6 +98,8 @@ const items = ref([
 ])
 
 const navigateToPage = async (page: any) => {
+  if (!isDesktop.value)
+    drawer.value = false
   await navigateTo(page)
 }
 </script>

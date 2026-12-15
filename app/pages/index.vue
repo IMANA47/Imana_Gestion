@@ -6,7 +6,7 @@
     <v-row>
 
     <v-col>
-        <v-card color="indigo" variant="flat">
+  <v-card color="indigo" variant="flat" v-if="usersData">
     <v-card-item title="Utilisateur">
       <template v-slot:subtitle>
         <v-icon
@@ -22,7 +22,7 @@
     <v-card-text class="py-0">
       <v-row class="align-center" density="compact">
         <v-col class="text-display-large font-weight-light" cols="6">
-          42
+          {{ usersData.length }}
         </v-col>
 
         <v-col class="text-right" cols="6">
@@ -60,7 +60,7 @@
     </v-col>
 
     <v-col>
-      <v-card color="indigo" variant="flat">
+      <v-card color="indigo" variant="flat" v-if="projectsData">
     <v-card-item title="Projets">
       <template v-slot:subtitle>
         <v-icon
@@ -76,7 +76,7 @@
     <v-card-text class="py-0">
       <v-row class="align-center" density="compact">
         <v-col class="text-display-large font-weight-light" cols="6">
-          84
+          {{ projectsData.length }}
         </v-col>
 
         <v-col class="text-right" cols="6">
@@ -94,14 +94,14 @@
         density="compact"
         prepend-icon="mdi-folder-open"
       >
-        <v-list-item-subtitle>34 projets ouverts</v-list-item-subtitle>
+        <v-list-item-subtitle>{{ projectsData.length - 1 }} projets ouverts</v-list-item-subtitle>
       </v-list-item>
 
       <v-list-item
         density="compact"
         prepend-icon="mdi-lock"
       >
-        <v-list-item-subtitle>50 projets clos</v-list-item-subtitle>
+        <v-list-item-subtitle>{{ projectsData.length }} projets clos</v-list-item-subtitle>
       </v-list-item>
     </div>
 
@@ -152,5 +152,6 @@
   </v-sheet>
 </template>
 <script setup lang="ts">
-const {dat} = await useFetch('http://localhost:3002/users')
+const { data : usersData } = await useFetch('http://localhost:3002/users')
+const { data : projectsData } = await useFetch('http://localhost:3002/projects')
 </script>
