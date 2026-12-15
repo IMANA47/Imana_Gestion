@@ -23,7 +23,7 @@
             
             <template #append>
                 <v-btn class="text-none me-2" height="48" slim>
-                    <v-avatar size="32" class="surface-light" images="https://cdn.vuetifyjs.com/images/john.jpg"/>
+                <v-avatar size="32" class="surface-light" :image="userIcon" />
                     
                     <v-menu activator="parent">
                         <v-list density="compact" class="bg-indigo-darken-1" nav>
@@ -49,6 +49,8 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
+import userIcon from '~/assets/icons/mylogo.svg'
+
 
 const drawer = ref(true)
 
@@ -61,7 +63,7 @@ const items = ref([
   {title: 'Team', prependIcon: 'mdi-account-multiple', url: '/team'},
   {title: 'Projects', prependIcon: 'mdi-briefcase-outline', url: '/projects'},
   {title: 'Reports', prependIcon: 'mdi-file-chart', url: '/reports'},
-  {title: 'Contacts', prependIcon: 'mdi-cog', url:'/contacts'}
+  {title: 'Contacts', prependIcon: 'mdi-phone', url:'/contacts'}
 ])
 
 const navigateToPage = async (page: any) => {
