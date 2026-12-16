@@ -45,7 +45,6 @@
                   <slot/>
                 </div>
             </v-main>
-
     </v-layout>
 </v-app>
 </template>
